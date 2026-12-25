@@ -70,3 +70,16 @@ this triage is a claim of exploitability on any shipping device. Running
 kernel exploits can panic, bootloop, or in a worst case lose data. Use
 only on devices you own, back up first. The project assumes no liability
 for damage of any kind. See docs/SAFETY.md in the app repo.
+
+## Update 2026-12-25: config-level reachability
+
+Follow-up on the Tier 1 shortlist: the Bluetooth L2CAP candidate
+(CVE-2026-157558, see cves/CVE-2026-157558.md) requires BNEP or 6LoWPAN
+(kernels whose L2CAP receive callback frees the skb). Both are compiled
+out of the Android GKI kernels inspected (S26 6.12.69 rooted config,
+emulator 6.1.23 ikconfig), so the UAF is not reachable on those builds
+despite the version window matching. Lesson applied to the filter list:
+reachability check 2 now includes "the freeing consumer is compiled into
+the target kernel config" (check /proc/config.gz per device or per
+firmware ikconfig). The candidate stays open for kernels that ship
+BNEP/6LoWPAN.
