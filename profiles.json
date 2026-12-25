@@ -1305,6 +1305,31 @@
       },
       "note": "Derived offline from EUX AP_A176BXXS8DZK5 firmware (Exynos 1330, kernel 5.15.197-android13-3). Unverified: needs a device run. uname has no build suffix (vermagic-confirmed).",
       "tablet": false
+    },
+    {
+      "id": "A075FXXS7DZK4",
+      "release": "6.12.69-android16-6-abA075FXXS7DZK4-4k",
+      "version": null,
+      "models": [
+        "SM-A075F"
+      ],
+      "family": "A07",
+      "android": "Android 17",
+      "oneui": null,
+      "beta": null,
+      "verified": false,
+      "verifiedMethods": [],
+      "methods": [
+        "98260"
+      ],
+      "syms": {
+        "98260": "syms/6.12.69-android16-6-abA075FXXS7DZK4-4k.txt"
+      },
+      "module": {
+        "98260": "manager"
+      },
+      "note": "Derived offline from INS AP_A075FXXS7DZK4 firmware (kernel 6.12.69-android16-6, same GKI family as the verified S26). Unverified: needs a device run.",
+      "tablet": false
     }
   ]
 }
