@@ -1254,6 +1254,31 @@
       },
       "note": "[!] UNVERIFIED (6.6.77). May fail/panic.",
       "tablet": false
+    },
+    {
+      "id": "A175FXXS8DZK3",
+      "release": "6.12.69-android16-6-abA175FXXS8DZK3-4k",
+      "version": null,
+      "models": [
+        "SM-A175F"
+      ],
+      "family": "A17",
+      "android": "Android 17",
+      "oneui": null,
+      "beta": null,
+      "verified": false,
+      "verifiedMethods": [],
+      "methods": [
+        "98260"
+      ],
+      "syms": {
+        "98260": "syms/6.12.69-android16-6-abA175FXXS8DZK3-4k.txt"
+      },
+      "module": {
+        "98260": "manager"
+      },
+      "note": "Derived offline from EUX AP_A175FXXS8DZK3 firmware (kernel 6.12.69-android16-6, same GKI family as the verified S26). Unverified: needs a device run.",
+      "tablet": false
     }
   ]
 }
