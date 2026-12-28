@@ -72,6 +72,16 @@
       "notes": "Generic POSIX timer path for S25/S24 family profiles.",
       "verified": true,
       "evidence": "https://github.com/k-o-n-t-o-r/sm-s936b-cve-2026-98260"
+    },
+    {
+      "id": "flash",
+      "label": "Unlocked bootloader flash",
+      "runner": "none",
+      "requiresProfile": false,
+      "requiresSyms": false,
+      "requiresModule": false,
+      "notes": "No exploit: the bootloader is unlocked, the KernelSU manager patches the boot image and fastboot flashes it.",
+      "verified": true
     }
   ]
 }
