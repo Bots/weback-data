@@ -1,0 +1,69 @@
+name: sign-ledger
+
+# Re-signs ledger.json after every merge that touches it, so contributors
+# never need the signing key: they open a PR with their entry, and CI
+# produces the signature with the key stored as a repo secret.
+on:
+  push:
+    branches: [main]
+    paths: [ledger.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate ledger.json
+        run: |
+          python3 - <<'EOF'
+          import json
+          data = json.load(open("ledger.json"))
+          entries = data.get("entries")
+          assert isinstance(entries, list), "entries must be a list"
+          required = {"model", "method", "outcome", "timestamp"}
+          for i, entry in enumerate(entries):
+              missing = required - entry.keys()
+              assert not missing, f"entry {i} missing fields: {sorted(missing)}"
+          print(f"validated {len(entries)} entries")
+          EOF
+
+      - name: Install signing key
+        run: |
+          mkdir -p ~/.config/weback
+          printf '%s\n' "$WEBACK_SIGNING_KEY" > ~/.config/weback/signing-key.pem
+        env:
+          WEBACK_SIGNING_KEY: ${{ secrets.WEBACK_SIGNING_KEY }}
+
+      - name: Sign ledger.json
+        run: |
+          openssl dgst -sha256 -sign ~/.config/weback/signing-key.pem \
+            -out /tmp/ledger-sig.bin ledger.json
+          base64 -w0 /tmp/ledger-sig.bin > ledger.json.sig
+
+      - name: Verify signature against the app-pinned public key
+        run: |
+          cat > /tmp/pinned.pub <<'EOF'
+          -----BEGIN PUBLIC KEY-----
+          MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDd2DiBDq2bZyRSlRwq/aKLR08zI0IUKVpb15mrPR6Abm/OBwKZ/n0MkeKAegpwWS8edBNY0kqYz4LAGAmb4zPQ==
+          -----END PUBLIC KEY-----
+          EOF
+          base64 -d ledger.json.sig > /tmp/ledger-sig.bin
+          openssl dgst -sha256 -verify /tmp/pinned.pub \
+            -signature /tmp/ledger-sig.bin ledger.json
+
+      - name: Commit signature
+        run: |
+          git config user.name "weback-ci"
+          git config user.email "botsone@gmail.com"
+          git add ledger.json.sig
+          if git diff --cached --quiet; then
+            echo "signature unchanged"
+          else
+            git commit -m "ci: re-sign ledger.json"
+            git push
+          fi
