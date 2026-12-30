@@ -10,6 +10,28 @@
       "verified": true,
       "timestamp": 1797915175,
       "note": "Verified on SM-S948U by WeBack"
+    },
+    {
+      "model": "SM-S948U1",
+      "device": "m3q",
+      "kernelRelease": "6.12.69-android16-6-p79489ee-abogkiS948USQU7ZZLF-4k",
+      "profileId": "S948USQU7ZZLF",
+      "method": "99491",
+      "outcome": "rooted",
+      "verified": false,
+      "timestamp": 1798625363,
+      "note": "User report via GitHub issue #18"
+    },
+    {
+      "model": "SM-S948B",
+      "device": "m3q",
+      "kernelRelease": "6.12.69-android16-6-p79489ee-abogkiS948BXXU7ZZLF-4k",
+      "profileId": "S948BXXU7ZZLF",
+      "method": "98260",
+      "outcome": "failed",
+      "verified": false,
+      "timestamp": 1798562966,
+      "note": "User report via GitHub issue #17: su_unavailable (GRANT_ROOT bootstrap failed; module may lack the KMI). Profile's syms were missing from the repo at the time; fixed in this PR."
     }
   ]
 }
