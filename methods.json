@@ -82,6 +82,20 @@
       "requiresModule": false,
       "notes": "No exploit: the bootloader is unlocked, the KernelSU manager patches the boot image and fastboot flashes it.",
       "verified": true
+    },
+    {
+      "id": "143466",
+      "label": "IPV6_ADDRFORM stale pinet6 UAF",
+      "cve": "CVE-2026-143466",
+      "poc": "poc_143466",
+      "runner": "run_143466.sh",
+      "requiresProfile": true,
+      "requiresSyms": true,
+      "requiresModule": true,
+      "moduleName": "ksu-ko",
+      "notes": "S26U port. Overwrites modprobe_path and runs the KernelSU endgame as root.",
+      "verified": false,
+      "evidence": "https://github.com/AwesomeHyper/CVE-2026-143466"
     }
   ]
 }

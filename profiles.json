@@ -842,15 +842,18 @@
       ],
       "methods": [
         "98260",
-        "99491"
+        "99491",
+        "143466"
       ],
       "syms": {
         "99491": "syms/S948USQS7BZL5.ko-syms.txt",
-        "98260": "syms/6.12.69-android16-6-p84ec37b-abogkiS948USQS7BZL5-4k.txt"
+        "98260": "syms/6.12.69-android16-6-p84ec37b-abogkiS948USQS7BZL5-4k.txt",
+        "143466": "syms/6.12.69-android16-6-p84ec37b-abogkiS948USQS7BZL5-4k.txt"
       },
       "module": {
         "98260": "manager",
-        "99491": "99491_ksu_module.bin"
+        "99491": "99491_ksu_module.bin",
+        "143466": "ksu-ko"
       },
       "note": "Uses S948U BZL5 profile. Use only if same uname -r/build.",
       "tablet": false
