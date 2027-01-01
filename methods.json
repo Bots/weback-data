@@ -96,6 +96,19 @@
       "notes": "S26U port. Overwrites modprobe_path and runs the KernelSU endgame as root.",
       "verified": false,
       "evidence": "https://github.com/AwesomeHyper/CVE-2026-143466"
+    },
+    {
+      "id": "43284",
+      "label": "Dirty Frag page-cache write",
+      "cve": "CVE-2026-43284",
+      "poc": "poc_43284",
+      "runner": "run_43284.sh",
+      "requiresProfile": true,
+      "requiresSyms": false,
+      "requiresModule": false,
+      "notes": "ESP in-place decrypt corrupts spliced page-cache frags (DFRoot chain, full KernelSU root). Cataloged by kernel window only, untested on every device. Samsung patched the 2026-12-05 BZL wave (6.12.69 p84ec37b); those profiles are excluded.",
+      "verified": false,
+      "evidence": "https://github.com/diabl0w/DFRoot"
     }
   ]
 }
